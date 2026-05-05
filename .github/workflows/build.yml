@@ -2,13 +2,13 @@ name: CI
 
 on:
   push:
-    branches: [ master ]
+    branches: [ main ]
   pull_request:
 
 # Note, Github Actions is dumb and only steps - not jobs - can access env.
 # Therefore, if you update this, make sure to update the deploy job below.
 env:
-  IS_DEPLOY: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+  IS_DEPLOY: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
 
 jobs:
   build-linux:
@@ -65,7 +65,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     needs: build-linux
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     permissions:
       contents: write
     steps:
